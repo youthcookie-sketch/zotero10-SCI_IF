@@ -1,0 +1,7 @@
+{
+  "build": "90a862050ae9cf2b",
+  "files": {
+    "metrics_core.py": "2e2cf20ab4b64953bffe5d4e9c765c7aeb07fce9e03ccfc66983f0a828680682",
+    "oneclick.py": "2f383a610ede51cc1031346f46a98103e84e50fec7760b144aac6d5f05bd28f5"
+  }
+}

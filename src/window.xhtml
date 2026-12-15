@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>更新分区和影响因子</title><meta charset="utf-8"/>
+<link rel="stylesheet" href="chrome://journalmetrics/content/window.css"/>
+<script src="chrome://journalmetrics/content/ui.js" defer="defer"></script></head>
+<body>
+<header><small>个人文库 · 本地 Excel</small><h1>更新分区和影响因子</h1><p id="version"></p></header>
+<main>
+<details id="settings"><summary>首次设置 / 更换 Excel</summary>
+<p>默认使用内置表格，也可分别选择新版 Excel。打开窗口自动检查环境；下载前会请求确认。检查失败会保留输入，检查通过后保存为有效设置。</p>
+<label for="python">Python 程序</label><div class="inputrow"><input id="python"/><button id="pick-python">选择…</button></div>
+<label for="jcr_file">JCR Excel</label><div class="inputrow"><input id="jcr_file"/><button id="pick-jcr_file">选择…</button></div>
+<label for="cas_file">中科院 Excel</label><div class="inputrow"><input id="cas_file"/><button id="pick-cas_file">选择…</button></div>
+<button id="environment">检查 / 补全环境</button><button id="bundled">恢复使用内置表格</button><button id="save-settings">检查并保存设置</button><p id="home"></p>
+</details>
+<section><label for="collection-search">要处理的集合（完整层级 / 内部 key）</label>
+<div class="inputrow"><input id="collection-search" type="search" placeholder="搜索集合名称或 key" aria-label="搜索集合"/><button id="refresh">刷新集合</button></div>
+<div id="collection-list" role="listbox" aria-label="个人文库集合，最多显示前 100 项，继续输入可缩小范围"></div>
+<input id="collection" type="hidden"/>
+<p id="collection-chosen">请选择一个个人文库集合</p>
+<p><label><input type="checkbox" id="recursive" checked="checked"/> 包含全部子集合，按条目 key 去重</label></p>
+<p id="range"></p><p>影响因子采用 <strong>2025影响因子</strong> 列。文件名中的年份不作为指标年份。</p>
+<button id="preview" class="primary">更新分区和影响因子</button></section>
+<section aria-live="polite"><h2>处理状态</h2><pre id="status">先选择集合，再生成备份和预览。</pre>
+<p id="counts"></p><p id="runpath"></p>
+<div class="actions"><button id="confirm" disabled="disabled">确认写入 Extra</button><button id="details" disabled="disabled">查看明细</button><button id="report" disabled="disabled">打开报告</button></div>
+<p>确认前不会写入。遇到冲突会停止；中断后可能部分完成，请保留整批报告。</p></section>
+<details><summary>恢复与排错</summary><p>已完成批次可选择 plan.json 生成恢复预览；有后续编辑会拒绝恢复。中断任务只核对，不盲目重试。</p>
+<button id="restore">选择已完成批次并预览恢复</button><button id="audit">核对中断任务</button><button id="unlock">核实并解除任务锁</button><button id="folder">打开备份目录</button></details>
+</main><footer>本地更新完成与云端同步成功分别验收。自动同步可能上传本次本地修改；本工具不会更改你的同步设置。</footer>
+</body></html>

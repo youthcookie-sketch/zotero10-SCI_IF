@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "本地期刊指标",
+  "version": "1.2.0",
+  "description": "个人文库集合的本地 Excel 期刊指标预览、确认更新与恢复",
+  "author": "Local Workspace",
+  "applications": {
+    "zotero": {
+      "id": "journal-metrics@local.wiki3",
+      "update_url": "https://example.invalid/zotero-journal-metrics/updates.json",
+      "strict_min_version": "10.0.8",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}
